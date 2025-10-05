@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LexiFlip - Flashcard App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="overflow-x-hidden">
+    <div id="app-container" class="relative min-h-screen">
+        <!-- Header -->
+        <header class="bg-card shadow-md sticky top-0 z-30 flex items-center justify-between p-4">
+            <div class="flex items-center space-x-4">
+                <button id="menu-btn" class="p-2 rounded-full hover:bg-accent focus:outline-none focus:ring-2 focus:ring-primary">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+                <h1 class="font-logo text-2xl text-primary">Flashcard</h1>
+            </div>
+            <button id="dark-mode-toggle" class="p-2 rounded-full hover:bg-accent focus:outline-none focus:ring-2 focus:ring-primary">
+                <!-- Sun Icon -->
+                <svg id="sun-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                <!-- Moon Icon -->
+                <svg id="moon-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+            </button>
+        </header>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="bg-card shadow-lg fixed top-0 left-0 w-64 h-full z-40 transform -translate-x-full">
+            <div class="p-5 border-b border-accent">
+                <h2 class="font-logo text-2xl text-primary">Menu</h2>
+            </div>
+            <nav id="main-nav" class="p-2">
+                <a href="#home" class="nav-link flex items-center space-x-3 p-3 rounded-lg hover:bg-accent font-semibold">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    <span>Home</span>
+                </a>
+                <a href="#archive" class="nav-link flex items-center space-x-3 p-3 rounded-lg hover:bg-accent font-semibold">
+                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg>
+                    <span>Archive</span>
+                </a>
+                <a href="#quiz" class="nav-link flex items-center space-x-3 p-3 rounded-lg hover:bg-accent font-semibold">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.546-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span>Quiz</span>
+                </a>
+                <a href="#progress" class="nav-link flex items-center space-x-3 p-3 rounded-lg hover:bg-accent font-semibold">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                    <span>Progress</span>
+                </a>
+            </nav>
+        </aside>
+        <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-30 hidden"></div>
+
+        <!-- Main Content -->
+        <main id="main-content" class="p-4 sm:p-6 md:p-8 transition-transform duration-300">
+            <!-- Home Section -->
+            <section id="home" class="app-section">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-bold">Today's Practice</h2>
+                    <p id="current-date" class="text-lg opacity-70"></p>
+                </div>
+                <div class="flex items-center justify-center space-x-2 md:space-x-4">
+                    <button id="prev-card" class="p-3 bg-card rounded-full shadow-custom hover:bg-accent transition-transform transform hover:scale-110 disabled:opacity-50 disabled:transform-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    </button>
+                    <div id="flashcard-container" class="w-full max-w-lg h-64 md:h-80 perspective-1000">
+                         <div id="flashcard-placeholder" class="bg-card rounded-2xl shadow-custom w-full h-full flex flex-col items-center justify-center text-center p-4">
+                            <h3 class="text-xl font-semibold mb-2">No words for today!</h3>
+                            <p class="mb-4">Click the '+' button to add your first vocabulary word.</p>
+                            <button id="add-word-shortcut" class="bg-primary text-white font-bold py-2 px-4 rounded-lg hover:opacity-90 transition-opacity">Add Word</button>
+                        </div>
+                        <div id="flashcard" class="flashcard w-full h-full cursor-pointer" style="display: none;">
+                            <div class="flashcard-inner rounded-2xl bg-card shadow-custom">
+                                <div id="flashcard-front" class="flashcard-front">
+                                    <h3 class="text-3xl md:text-4xl font-bold"></h3>
+                                </div>
+                                <div id="flashcard-back" class="flashcard-back">
+                                    <p class="text-xl md:text-2xl"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="next-card" class="p-3 bg-card rounded-full shadow-custom hover:bg-accent transition-transform transform hover:scale-110 disabled:opacity-50 disabled:transform-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+            </section>
+            
+            <!-- Archive Section -->
+            <section id="archive" class="app-section hidden">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-bold">Vocabulary Archive</h2>
+                    <p class="opacity-70">Review words from past days.</p>
+                </div>
+                <div id="archive-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                    <!-- Archive folders will be injected here -->
+                </div>
+                 <div id="archive-placeholder" class="text-center py-10 hidden">
+                    <svg class="w-16 h-16 mx-auto opacity-50 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path></svg>
+                    <h3 class="text-xl font-semibold">Archive is Empty</h3>
+                    <p class="opacity-70">Your practiced words will appear here on subsequent days.</p>
+                </div>
+            </section>
+
+            <!-- Quiz Section -->
+            <section id="quiz" class="app-section hidden">
+                <!-- Quiz Setup -->
+                <div id="quiz-setup">
+                    <div class="text-center mb-8">
+                        <h2 class="text-2xl font-bold">Create a Quiz</h2>
+                        <p class="opacity-70">Test your knowledge.</p>
+                    </div>
+                    <div class="max-w-md mx-auto bg-card p-6 rounded-lg shadow-custom">
+                        <h3 class="font-semibold text-lg mb-4">Choose vocabulary source:</h3>
+                        <div class="space-y-3">
+                             <div>
+                                <input type="radio" id="quiz-source-today" name="quiz-source" value="today" class="mr-2" checked>
+                                <label for="quiz-source-today">Today's Words</label>
+                            </div>
+                            <div>
+                                <input type="radio" id="quiz-source-archive" name="quiz-source" value="archive" class="mr-2">
+                                <label for="quiz-source-archive">From Archive</label>
+                                <select id="archive-select" class="mt-2 block w-full p-2 border border-accent rounded-md bg-card disabled:opacity-50" disabled></select>
+                            </div>
+                             <div>
+                                <input type="radio" id="quiz-source-all" name="quiz-source" value="all" class="mr-2">
+                                <label for="quiz-source-all">All Vocabulary</label>
+                            </div>
+                        </div>
+                        <button id="start-quiz-btn" class="w-full bg-primary text-white font-bold py-3 px-4 rounded-lg mt-6 hover:opacity-90 transition-opacity disabled:opacity-50">Start Quiz</button>
+                    </div>
+                </div>
+                <!-- Quiz Active -->
+                <div id="quiz-active" class="hidden">
+                    <div class="max-w-2xl mx-auto">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-sm font-medium">Progress</span>
+                             <span id="quiz-progress-text" class="text-sm font-medium"></span>
+                        </div>
+                        <div class="w-full bg-accent rounded-full h-2.5">
+                            <div id="quiz-progress-bar" class="bg-primary h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                        <div class="bg-card p-6 rounded-lg shadow-custom mt-4 text-center">
+                            <p class="text-lg opacity-70 mb-2">What is the meaning of:</p>
+                            <h2 id="quiz-word" class="text-3xl font-bold mb-6"></h2>
+                            <div id="quiz-options" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <!-- Options injected here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Quiz Results -->
+                <div id="quiz-results" class="hidden text-center max-w-md mx-auto">
+                    <h2 class="text-3xl font-bold mb-2">Quiz Complete!</h2>
+                    <p class="text-5xl font-bold text-primary mb-4" id="quiz-score"></p>
+                    <div id="quiz-review" class="text-left bg-card p-4 rounded-lg shadow-inner">
+                        <h3 class="font-semibold text-lg mb-2">Review incorrect answers:</h3>
+                        <ul id="quiz-review-list" class="space-y-2"></ul>
+                    </div>
+                    <button id="back-to-quiz-setup" class="bg-primary text-white font-bold py-2 px-6 rounded-lg mt-6 hover:opacity-90 transition-opacity">Try Another Quiz</button>
+                </div>
+            </section>
+
+            <!-- Progress Section -->
+            <section id="progress" class="app-section hidden">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-bold">My Progress</h2>
+                    <p class="opacity-70">Track your quiz performance over time.</p>
+                </div>
+                <div class="max-w-3xl mx-auto space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                        <div class="bg-card p-4 rounded-lg shadow-custom">
+                            <h3 class="font-semibold text-lg">Total Quizzes</h3>
+                            <p id="stats-total-quizzes" class="text-3xl font-bold text-primary">0</p>
+                        </div>
+                         <div class="bg-card p-4 rounded-lg shadow-custom">
+                            <h3 class="font-semibold text-lg">Average Score</h3>
+                            <p id="stats-avg-score" class="text-3xl font-bold text-primary">0%</p>
+                        </div>
+                         <div class="bg-card p-4 rounded-lg shadow-custom">
+                            <h3 class="font-semibold text-lg">Words Mastered</h3>
+                            <p id="stats-words-mastered" class="text-3xl font-bold text-primary">0</p>
+                        </div>
+                    </div>
+                    <div class="bg-card p-4 rounded-lg shadow-custom">
+                        <h3 class="font-semibold text-lg mb-4 text-center">Recent Quizzes</h3>
+                        <div id="recent-quizzes-container" class="space-y-3">
+                            <!-- Recent quiz data here -->
+                             <p id="no-quiz-history" class="text-center opacity-70 py-4">No quiz history yet. Complete a quiz to see your results here!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add/Edit Vocabulary Modal -->
+    <div id="vocab-modal" class="fixed inset-0 bg-black bg-opacity-60 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-card rounded-2xl shadow-xl w-full max-w-md p-6 relative">
+            <button id="close-modal-btn" class="absolute top-4 right-4 p-1 rounded-full hover:bg-accent">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <h2 id="modal-title" class="text-2xl font-bold mb-6 text-center">Add New Word</h2>
+            <form id="vocab-form">
+                <input type="hidden" id="edit-word-date">
+                <input type="hidden" id="edit-word-index">
+                <div class="mb-4">
+                    <label for="word-input" class="block font-semibold mb-1">Word</label>
+                    <input type="text" id="word-input" class="w-full p-3 border-2 border-accent rounded-lg bg-card focus:outline-none focus:ring-2 focus:ring-primary" required>
+                </div>
+                <div class="mb-6">
+                    <label for="definition-input" class="block font-semibold mb-1">Definition</label>
+                    <textarea id="definition-input" rows="3" class="w-full p-3 border-2 border-accent rounded-lg bg-card focus:outline-none focus:ring-2 focus:ring-primary" required></textarea>
+                </div>
+                <button type="submit" class="w-full bg-primary text-white font-bold py-3 rounded-lg hover:opacity-90 transition-opacity">Save Word</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Floating Action Button to Add Word -->
+    <button id="add-word-fab" class="fixed bottom-6 right-6 bg-primary text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg transform hover:scale-110 transition-transform">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+    </button>
+    
+
+    <script src="main.js"></script>
+</body>
+</html>
